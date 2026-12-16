@@ -590,7 +590,7 @@ function printer(){
  if(!link.hidden)return link.click()
  btn.disabled=true
  $('msg6').textContent='Printing…'
- btn.parentNode.classList.add('printed')
+ btn.closest('.machine').classList.add('printed')
  setTimeout(()=>{
  if(!link.isConnected)return
  link.hidden=false;link.style.display='inline-block'
