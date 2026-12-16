@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Michelle Aurelia • Pixel Corner · Prototype #4</title>
+<title>Michelle Aurelia • Pixel Corner · Prototype #5</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#243f60;background:#fff9e9;font:16px/1.5 'Trebuchet MS',sans-serif;--ink:#243f60}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header,footer{padding:12px 4%}strong,h1,h2{font-family:Georgia,serif}strong{font-size:23px}button,a{color:inherit;font:inherit;cursor:pointer}button{background:#fff9ea;border:1px solid #243f6055;padding:8px 14px;border-radius:24px;font-weight:bold;font-size:14px;box-shadow:0 2px #27385833}button:hover,button:focus-visible,.gold{background:#ffe599;outline-color:#35496c}main{background:repeating-linear-gradient(90deg,#aec9e54d 0 16px,transparent 16px 32px),repeating-linear-gradient(#aec9e54d 0 16px,transparent 16px 32px);border-block:1px solid #243f6055;overflow:hidden}
 #room{position:relative;margin:auto;width:min(100%,calc(150svh - 186px));min-width:min(100%,690px);overflow:hidden;box-shadow:0 0 24px #23365833;cursor:crosshair}
@@ -148,6 +148,35 @@ header nav #drawer button{display:block!important;width:100%;text-align:left;bor
 #inside video.selfie{transform:scaleX(-1)}
 #inside video[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#doorLeaf:after{animation:none;display:none}}
+#box.wide{width:min(94vw,660px);padding:clamp(12px,3vw,24px);background:#fbf4e7ed;max-height:94dvh}
+#box.wide h1{margin:0 0 10px;font-size:clamp(23px,5vw,30px)}
+#box.wide>small{font-size:10px}
+#fileIndex{display:flex;flex-wrap:nowrap;gap:4px;overflow:auto;padding:3px 1px 7px;scrollbar-width:thin}
+#inside #fileIndex button{margin:0;flex:1 0 auto;font: bold 13px/1.4 'Trebuchet MS',sans-serif;padding:10px 11px;border-radius:10px 10px 3px 3px;background:#ebd8b6;color:#574022;border:1px solid #b690573d}
+#inside #fileIndex button[aria-current=true]{background:#304b67;color:#fffaf0}
+#files{position:relative;max-height:min(56dvh,485px);overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y proximity;padding:8px 7px 24px;scroll-padding-top:8px;scrollbar-width:thin;scrollbar-color:#bca482 transparent;perspective:1200px}
+.file{position:relative;padding-top:29px;margin:0 0 16px;scroll-snap-align:start;isolation:isolate;--paper:#f3d59d;--mark:#95b9dc}
+.file:nth-child(2n){--paper:#f5ddb2;--mark:#adc4a2}
+.file:nth-child(3n){--mark:#e1aba1}
+.fileTab{position:absolute;top:0;left:var(--x);height:34px;width:36%;background:var(--paper);border:1px solid #bd945a;border-bottom:0;border-radius:11px 11px 0 0;transform:skewX(10deg);text-align:center;padding-top:6px;font:bold 12px/1.5 monospace;letter-spacing:1px;color:#67451f}
+.fileBack{position:relative;padding:14px 10px 26px;background:linear-gradient(var(--paper),#c3975b);border-radius:9px;border:1px solid #bb925f;box-shadow:0 5px 7px #653c1a35}
+.fileBack:before{content:'';position:absolute;top:-2px;left:calc(var(--x) + 4px);width:calc(36% - 1px);height:4px;background:var(--paper)}
+.file article{margin:0;padding:clamp(16px,4vw,28px);box-shadow:0 -3px #fffbeb,0 -4px #c5ad82,0 1px 5px #66451c47;background:repeating-linear-gradient(transparent 0 25px,#dfe6e744 25px 26px),#fffdf4;border-radius:4px;animation:none}
+.file article:before{content:'';position:absolute;right:9%;top:5px;width:52px;height:18px;background:repeating-linear-gradient(90deg,#fff4 0 5px,transparent 5px 10px),var(--mark);opacity:.85;transform:rotate(6deg)}
+.file h2{font-size:clamp(22px,5vw,30px);margin:3px 0 6px}
+.file small{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#526a61}
+.file p{font-size:16px;line-height:1.62;margin:8px 0 14px}
+.file a,#inside .file button{display:inline-block;color:#284764;font:bold 14px/1.6 'Trebuchet MS',sans-serif;text-decoration:underline;text-underline-offset:4px;padding:5px 0;margin:0 14px 0 0;background:none}
+.file .pending{font:12px monospace;color:#796748;display:block;margin-top:9px}
+.fileBack:after{content:'';position:absolute;inset:auto -2px -2px;height:35px;background:linear-gradient(#ffeac0,var(--paper));border:1px solid #c49e68;box-shadow:0 -2px 6px #7d522422,inset 0 2px #fff6;border-radius:5px 5px 10px 10px;transform-origin:bottom;pointer-events:none}
+#fileHint{font:bold 13px/1.5 'Trebuchet MS',sans-serif;text-align:center;margin:8px 0 0}
+@media(prefers-reduced-motion:no-preference){
+.file.reveal .fileBack:after{animation:unfold .68s ease-out}
+.file.reveal article{animation:liftSheet .62s ease-out}
+@keyframes unfold{0%{height:94%;transform:perspective(800px) rotateX(0deg)}65%{height:60%;transform:perspective(800px) rotateX(-68deg)}100%{height:35px}}
+@keyframes liftSheet{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+@media(max-height:480px){#files{max-height:45dvh}#box.wide>small,#fileHint{display:none}}
 </style>
 <div id="entry"><div id="hall" aria-hidden="true"><div id="threshold"></div><div id="doorLeaf"></div></div><button id="enterRoom" aria-label="Welcome to Michelle’s Corner. Open the door"><span>Open the door →</span></button></div>
 <header inert><strong>✿ Michelle Aurelia</strong><nav aria-label="Portfolio">
@@ -200,7 +229,7 @@ document.addEventListener('keydown',e=>{
 const viewport=room.parentElement
 setTimeout(()=>$('hint').hidden=true,5500)
 if(matchMedia('(pointer:coarse)').matches) $('hint').textContent='Use the arrows or tap a star'
-const titles=['My diary','Michelle’s laptop','Badminton scrapbook','Koi route planner','Bookshelf','Little favourites','Photobooth','Guestbook','Say hello','Explore my room','Cat care','Time for tea']
+const titles=['My diary','Project files','Badminton scrapbook','Koi route planner','Bookshelf','Little favourites','Photobooth','Guestbook','Say hello','Explore my room','Cat care','Time for tea']
 const diary=[
 ['Hi, I’m Michelle Aurelia!','I study Computer Science at BINUS University. My laptop is usually open to a class project, and my badminton racket is never very far away.'],
 ['From roads to ripples','For Routely AI, our team worked on delivery routes. I brought the same idea into this room. Drop food in the koi pond and watch the fish plan a round trip.'],
@@ -333,16 +362,7 @@ clearScene();$('heading').textContent=titles[i];if(!box.open)box.showModal()
 if(i===0)inside.innerHTML=card(...diary[n])+'Page '+(n+1)+' / 3 <button onclick="show(0,'+((n+1)%3)+')">'+(n===2?'Start over':'Turn page →')+'</button>'
 
 box.classList.toggle('wide',i===1)
-if(i===1){
- const folders=work.map(([name],k)=>'<button class="folder" aria-pressed="'+(n===k)+'" onclick="show(1,'+k+')">'+name+'</button>').join('')
- inside.innerHTML='<nav class="folders" aria-label="Project folders">'+folders+'</nav>'
- if(n>=0){
- const [name,topic,description,url]=work[n]
- inside.insertAdjacentHTML('beforeend','<article class="window"><nav><h2>'+name+'</h2><div><button aria-label="Minimize project" onclick="show(1,-1)">&minus;</button><button aria-label="Resize window" onclick="box.classList.toggle(&quot;wide&quot;)">&#9633;</button></div></nav><p><b>'+topic+'</b><br>'+description+(url?'<br><a href="'+url+'" target="_blank" rel="noopener">Visit our app &nearr;</a>':'')+'</p></article>')
-  if(n===1) inside.insertAdjacentHTML('beforeend','<button class="gold" onclick="show(3)">Try the koi route planner →</button>')
- }else inside.insertAdjacentHTML('beforeend','<p>Choose a folder to open a project.</p>')
- inside.querySelectorAll('.folder')[Math.max(n,0)].focus()
-}
+if(i===1)openFiles(n)
 if(i===2){inside.innerHTML='<p>BINUS Badminton Club · Drag the keepsakes around.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+events.map((e,j)=>'<article style="touch-action:none;cursor:grab;position:relative;transform:rotate('+(j%2?3:-3)+'deg);background:'+['#ffefb7','#d6e9ff','#daeac8'][j%3]+'"><small>✦ 0'+(j+1)+'</small><h2>'+e+'</h2>'+(['','Born to be the Light','','','','Chase the Fire, Claim the Glory'][j])+'</article>').join('')+'</div>'
 inside.querySelectorAll('article').forEach(a=>a.onpointerdown=e=>{a.setPointerCapture(e.pointerId);let x=e.clientX-(parseFloat(a.style.left)||0),y=e.clientY-(parseFloat(a.style.top)||0);a.onpointermove=f=>{a.style.left=f.clientX-x+'px';a.style.top=f.clientY-y+'px'};a.onlostpointercapture=()=>a.onpointermove=null})}
 if(i===3)pond()
@@ -352,6 +372,42 @@ if(i===6)booth()
 if(i===7){inside.innerHTML='<p>Demo guestbook · Notes stay in this browser only.</p><textarea maxlength="300" aria-label="Note" placeholder="Leave a little note…"></textarea><button onclick="saveNote()">Pin note</button><div id="notes"></div>';notesList()}
 if(i===8)inside.innerHTML=card('Let’s connect','<a href="https://github.com/miichelleaurelia">GitHub · @miichelleaurelia ↗</a>')
 if(i===10) kitten();if(i===11) teaBreak();box.scrollTop=0}
+const reports={}
+function openFiles(start){
+ const initial=Math.max(0,start)
+ const number=k=>String(k+1).padStart(2,'0')
+ inside.innerHTML=`<nav id="fileIndex" aria-label="Jump to project">${work.map(([name],k)=>`<button aria-controls="project${k}">${name}</button>`).join('')}</nav>
+ <div id="files" role="region" tabindex="0" aria-label="Scrollable project folders">${work.map(([name,topic,description,url],k)=>`
+ <section id="project${k}" class="file" style="--x:${[2,31,60][k%3]}%" aria-labelledby="projectTitle${k}">
+ <div class="fileTab">FILE ${number(k)}</div><div class="fileBack"><article>
+ <small>${topic}</small><h2 id="projectTitle${k}">${name}</h2><p>${description}</p>
+ ${url?`<a href="${url}" target="_blank" rel="noopener">Visit our app ↗</a>`:''}
+ ${k===1?'<button onclick="show(3)">Try the koi route planner →</button>':''}
+ ${reports[name]?`<a href="${reports[name]}" target="_blank" rel="noopener">Read report (PDF) ↗</a>`:'<span class="pending">Report coming soon</span>'}
+ </article></div></section>`).join('')}</div><p id="fileHint">Scroll through the files or tap a tab above</p>`
+ const list=$('files'),bar=$('fileIndex'),tabs=[...bar.children],files=[...list.children]
+ let current=-1
+ function mark(k){
+  if(current===k)return
+  current=k
+  tabs.forEach((t,i)=>t.setAttribute('aria-current',String(i===k)))
+  bar.scrollTo({left:tabs[k].getBoundingClientRect().left-bar.getBoundingClientRect().left+bar.scrollLeft-(bar.clientWidth-tabs[k].offsetWidth)/2,behavior:reduced.matches?'auto':'smooth'})
+  files[k].classList.add('reveal')
+ }
+ function jump(k){
+  list.scrollTop=files[k].offsetTop-8
+  mark(k)
+ }
+ tabs.forEach((t,k)=>t.onclick=()=>jump(k))
+ list.onscroll=()=>{
+  if(list.scrollTop>0&&list.scrollTop+list.clientHeight>=list.scrollHeight-2)return mark(files.length-1)
+  let k=0
+  files.forEach((f,i)=>{if(f.offsetTop<=list.scrollTop+list.clientHeight*.34)k=i})
+  mark(k)
+ }
+ jump(initial)
+}
+
 function kitten(){
  inside.innerHTML=`<article style="text-align:center"><canvas id="kitty" width="48" height="26" style="image-rendering:pixelated;touch-action:none;cursor:grab" aria-label="Grey kitten. Swipe across its coat to brush."></canvas><p id="care" aria-live="polite"></p><button id="feed">Feed tuna</button> <button id="brush">Brush fur</button><button hidden id="again">Play again</button></article>`
  const c=$('kitty'),g=c.getContext('2d')
@@ -401,7 +457,7 @@ function teaBreak(){
  inside.innerHTML=`<article style="text-align:center"><h2>Tea break</h2><p>Pick a blend for a little screen break.</p><button>Earl Grey</button> <button>Jasmine</button> <button>Chamomile</button></article>`
  inside.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
  const id=session
- inside.innerHTML=`<article style="text-align:center"><h2>${btn.textContent}</h2><div style="margin:30px auto 14px;width:98px;height:74px;border:6px solid white;border-radius:6px 6px 40px 40px;box-shadow:0 0 0 2px #7794ae,0 7px #aac5df;position:relative;display:flex;align-items:end;background:#f4faff"><div style="position:absolute;right:-30px;top:8px;width:25px;height:32px;border:6px solid #7794ae;border-left:none;border-radius:0 24px 24px 0"></div><div id="pour" style="width:100%;border-radius:0 0 36px 36px;background:${['#bc7042','#a1b665','#edbc53'][i]}"></div></div><p id="pause" aria-live="polite"></p><button onclick="teaBreak()">Choose another blend</button></article>`
+ inside.innerHTML=`<article style="text-align:center"><h2>${btn.textContent}</h2><div style="margin:30px auto 14px;width:98px;height:74px;border:6px solid white;border-radius:6px 6px 40px 40px;box-shadow:0 0 0 2px #7794ae,0 7px #aac5df;position:relative;display:flex;align-items:end;background:#f4faff"><div style="position:absolute;right:-30px;top:8px;width:25px;height:32px;border:6px solid #7794ae;border-left:none;border-radius:0 24px 24px 0"></div><div class="cupInterior" style="position:absolute;inset:1px;overflow:hidden;border-radius:2px 2px 34px 34px;clip-path:inset(0 round 2px 2px 34px 34px)"><div id="pour" style="position:absolute;bottom:0;left:0;right:0;height:0;background:${['#bc7042','#a1b665','#edbc53'][i]}"></div></div></div><p id="pause" aria-live="polite"></p><button onclick="teaBreak()">Choose another blend</button></article>`
  let start=Date.now()
  function tick(){
  if(id!==session||!$('pour')||$('pour')!==liquid)return
