@@ -317,6 +317,34 @@ header nav #drawer button{display:block!important;width:100%;text-align:left;bor
 @keyframes turn6{from{transform:perspective(650px) rotateY(-32deg);opacity:.25}}
 @media(prefers-reduced-motion:reduce){.scrap,#reading{animation:none}#inside #sheet6{transition:none}}
 #room .topShelf{transition:filter 1s}.night #room .topShelf{filter:brightness(.52) saturate(.75) hue-rotate(15deg)}
+#box.board8{width:min(95vw,930px);max-height:93dvh;padding:clamp(12px,2vw,22px);background:#fff8e9f5}
+.board8 h1{margin-bottom:4px}
+.board8 #inside>p{margin:0 0 12px;font-size:14px}
+.cork8{background:radial-gradient(#58290e38 0.8px,transparent 1px) 0 0/5px 6px,radial-gradient(#ffdfa762 1px,transparent 1.4px) 2px 1px/7px 9px,linear-gradient(135deg,#b77b47,#d59f69 50%,#ab6635);border:8px ridge #ad7144;border-radius:10px;box-shadow:inset 0 2px 11px #38150588;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 19px;padding:27px 20px 22px}
+.cork8 article{position:relative;transform:rotate(var(--angle));padding:22px 14px 15px;margin:0;border:none;border-radius:1px 1px 13px 1px;background:linear-gradient(#76542b10 14%,transparent 15%,#fff4 95%),var(--note);box-shadow:1px 5px 7px #3b180c55;animation:none;color:#26394c;transition:transform .2s}
+.cork8 article:before{content:'';position:absolute;top:-7px;left:44%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 32% 28%,white,#ed8667 23%,#9c4031 68%);box-shadow:2px 4px 3px #5e311474}
+.cork8 article:nth-child(even):before{width:40%;height:21px;border-radius:0;left:29%;transform:rotate(-6deg);background:repeating-linear-gradient(90deg,#fff6 0 5px,transparent 5px 10px),repeating-linear-gradient(#7295c492 0 5px,#fffc 5px 10px);box-shadow:none}
+.cork8 h2{font:28px/1.02 Notes;margin:3px 0 6px}
+.cork8 p{margin:7px 0 0;font:15px/1.42 'Trebuchet MS',sans-serif}
+.cork8 b{font-size:13px;color:#80422a}
+.cork8 .arena8 b{font:bold italic 15px monospace;color:#ac3214;text-shadow:1px 2px #ffcf42;text-transform:uppercase}
+#inside .pin8{display:block;padding:2px;margin:0 0 3px auto;font:12px monospace;color:#4d5461;touch-action:none}
+.cork8 article:focus-within,.cork8 article:hover{z-index:2;transform:rotate(0) translateY(-3px)}
+@media(max-width:790px){.cork8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.cork8{grid-template-columns:1fr;padding:24px 15px}.board8 h1{font-size:24px}}
+#inside .studio8{text-align:center}
+.studio8 #camStatus{margin:6px auto 12px}
+#inside .studio8 video{width:min(100%,55dvh);aspect-ratio:4/3;object-fit:cover;margin:auto;max-height:none}
+.stage8{position:relative}
+#count8{position:absolute;inset:0;display:grid;place-items:center;color:white;text-shadow:0 2px 12px #19284699;font:bold 70px Georgia;pointer-events:none}
+#strip8{width:auto;height:min(48dvh,420px);max-width:100%;margin:10px auto 16px;box-shadow:0 4px 15px #3b200641;transform:rotate(-2deg);border-radius:0}
+#strip8:not([hidden]){display:block}
+#inside .studio8 button,#inside .studio8 a{padding:10px 14px;border-radius:20px;font-weight:bold;font-size:14px}
+#inside .studio8 :is(#startCam,#snap,#save8){background:#ffe596;text-decoration:none}
+#inside .studio8 [hidden]{display:none!important}
+#progress8{display:flex;gap:5px;justify-content:center;margin:10px}
+#progress8 i{height:6px;width:26px;background:#ced3cb;border-radius:4px}
+#progress8 i.taken8{background:#477567}
 </style>
 <div id="entry"><div id="hall" aria-hidden="true"><div id="threshold"></div><div id="doorLeaf"></div></div><button id="enterRoom" aria-label="Welcome to Michelle’s Corner. Open the door"><span>Open the door →</span></button></div>
 <header inert><strong>✿ Michelle Aurelia</strong><nav aria-label="Portfolio">
@@ -377,7 +405,39 @@ const work=[
 ['Database AoL','Database design','We took a table full of repeated store information and separated transactions, stores and amenities through normalization to 3NF.'],
 ['FontDale','Web development','A mall website with a filterable store directory, events calendar and newsletter form, built with HTML, CSS and JavaScript.'],
 ['Campus network','Computer networks','Our group planned a network for three floors at BINUS Alam Sutera. I worked on IP allocation for the fourth floor.']]
-const events=['Birthday Party','Welcoming Party','PKM','Alsut League','LDK-A','BINUS Badminton Cup XVII']
+function badminton8(){
+ const notes=[
+ ['Birthday Party','Club anniversary','A birthday celebration for BINUS Badminton Club. I helped plan the programme that brought members together away from regular practice.'],
+ ['Welcoming Party','Born to be the Light','A first chance for new members to meet the club. I coordinated registration and followed up with participants to confirm attendance.'],
+ ['PKM','Badminton in the community','Over five days, we taught children from an orphanage footwork, serves, lobs and smashes. We mixed drills with games, friendly matches and shared meals.'],
+ ['Alsut League','Ready. Set. Fight','Our Alam Sutera badminton league took its cue from Street Fighter. Each matchup brought the energy of an arcade showdown to the court.'],
+ ['LDK-A','Rise and Lead','A leadership camp for new club activists. Teams worked through a labyrinth challenge that called for clear directions, trust and quick decisions.'],
+ ['BINUS Badminton Cup XVII','Chase the Fire, Claim the Glory','I’m leading event planning for four days of singles and doubles across five courts. The tournament runs 29 January to 1 February 2027 for players aged 17–24.']]
+ inside.innerHTML='<p>BINUS Badminton Club · Drag a grip to swap notes or tap it to move a note to the front.</p><div class="cork8">'+notes.map(([name,theme,desc],k)=>`<article class="${k===3?'arena8':''}" style="--note:${['#fff0a4','#cce4f7','#dfecbe','#ffccac','#e1d5f9','#ffdaed'][k]};--angle:${[-2,1,-1,1.6,-1.4,1][k]}deg"><button class="pin8" aria-label="Move ${name} to front">⠿ 0${k+1}</button><h2>${name}</h2><b>${theme}</b><p>${desc}</p></article>`).join('')+'</div>'
+ const board=inside.querySelector('.cork8')
+ for(const handle of board.querySelectorAll('button')){
+  const note=handle.parentElement
+  let moved=false
+  handle.onpointerdown=e=>{
+   moved=false;handle.setPointerCapture(e.pointerId)
+   const reset=()=>{note.style.translate='';note.style.zIndex='';note.style.pointerEvents='';handle.onpointermove=null}
+   handle.onpointermove=f=>{
+    const x=f.clientX-e.clientX,y=f.clientY-e.clientY
+    if(Math.hypot(x,y)>6)moved=true
+    if(moved){note.style.translate=x+'px '+y+'px';note.style.zIndex=5;note.style.pointerEvents='none'}
+   }
+   handle.onpointercancel=reset
+   handle.onpointerup=f=>{
+    const target=document.elementFromPoint(f.clientX,f.clientY)?.closest('article')
+    reset()
+    if(moved&&target&&target!==note&&target.parentElement===board){
+     const marker=document.createComment('swap');note.replaceWith(marker);target.replaceWith(note);marker.replaceWith(target)
+    }
+   }
+  }
+  handle.onclick=e=>{if(!moved||!e.detail){board.prepend(note);handle.focus()}moved=false}
+ }
+}
 let sound=false,ctx,frame,stream,session=0
 document.addEventListener('click',()=>{if(!sound)return
 ctx??=new AudioContext();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=660;g.gain.value=.04;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.13);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.14)})
@@ -399,7 +459,8 @@ const stops = [
 ]
 let selected = 4
 let cameraX = .5, cameraY = .5, targetX = .5, targetY = .5
-let pointerX = 0, pointerY = 0, pending
+let pointerX=.5,pointerY=.5,pending,following=false,lastFrame=0,panX=null,panY=null
+const mouseRoom=matchMedia('(any-pointer:fine)')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 $('enterRoom').onclick=()=>{
  const entry=$('entry')
@@ -420,6 +481,12 @@ function visit(){
  else show(section)
 }
 function travel(index, open=false){
+ if(following&&panX!==null){
+   const scale=room.getBoundingClientRect().width/room.offsetWidth
+   cameraX=(panX+viewport.clientWidth/2)/(room.offsetWidth*scale)
+   cameraY=(panY+viewport.clientHeight/2)/(room.offsetHeight*scale)
+ }
+ following=false
  clearTimeout(pending)
  selected = (index + stops.length) % stops.length
  const [name,x,y,w,h] = stops[selected]
@@ -446,22 +513,34 @@ document.addEventListener('keydown',event=>{
  }else if(event.key==='Enter' && event.target===document.body) visit()
 })
 document.addEventListener('pointermove',event=>{
- if(event.pointerType==='mouse'){
-   pointerX=event.clientX/innerWidth-.5
-   pointerY=event.clientY/innerHeight-.5
+ if(event.pointerType==='mouse' && !event.buttons && !reduced.matches && !$('entry') && !box.open && $('drawer').hidden && !event.target.closest('header,footer')){
+   pointerX=Math.max(0,Math.min(1,(event.clientX/innerWidth-.06)/.88))
+   pointerY=Math.max(0,Math.min(1,(event.clientY/innerHeight-.06)/.88))
+   following=true
  }
 })
+document.documentElement.addEventListener('pointerleave',()=>{pointerX=pointerY=.5})
 function cameraFrame(time){
+ const dt=Math.min(50,time-lastFrame)
+ lastFrame=time
  const speed=reduced.matches?1:.095
  cameraX+=(targetX-cameraX)*speed
  cameraY+=(targetY-cameraY)*speed
  const width=room.offsetWidth, height=room.offsetHeight
- const zoom=reduced.matches?1:1.055+.012*Math.sin(time/2900)
- const driftX=reduced.matches?0:18*pointerX+8*Math.sin(time/3100)
- const driftY=reduced.matches?0:14*pointerY+6*Math.cos(time/2400)
- const position=(size,screen,point,drift)=>Math.min(0,Math.max(screen-size*zoom,screen/2-size*zoom*point+drift))
- const left=position(width,viewport.clientWidth,cameraX,driftX)
- const top=position(height,viewport.clientHeight,cameraY,driftY)
+ const zoom=reduced.matches?1:mouseRoom.matches?1.04:1.007+.006*Math.sin(time/2900)
+ const dx=Math.max(0,width*zoom-viewport.clientWidth),dy=Math.max(0,height*zoom-viewport.clientHeight)
+ const clamp=(v,max)=>Math.max(0,Math.min(max,v))
+ const position=(size,screen,point)=>clamp(size*zoom*point-screen/2,size*zoom-screen)
+ const follow=following&&!reduced.matches
+ const ease=1-Math.exp(-dt/770)
+ if(!follow||panX===null){
+   panX=position(width,viewport.clientWidth,cameraX)
+   panY=position(height,viewport.clientHeight,cameraY)
+ }else if(!box.open && $('drawer').hidden){
+   panX+=(dx*pointerX-panX)*ease
+   panY+=(dy*pointerY-panY)*ease
+ }
+ const left=-clamp(panX,dx),top=-clamp(panY,dy)
  room.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+zoom+')'
  document.body.classList.toggle('nearShelf',left+width*zoom*.887<viewport.clientWidth && top>-height*.115)
  guide.style.left=cameraX*100+'%'
@@ -499,10 +578,9 @@ clearTimeout(pending)
 clearScene();$('heading').textContent=titles[i];if(!box.open)box.showModal()
 box.classList.toggle('journal',i===0);if(i===0)journal(n);if(i===12)printer();if(i===13)campus(n)
 
-box.classList.toggle('wide',i===1)
+box.classList.toggle('wide',i===1);box.classList.toggle('board8',i===2)
 if(i===1)openFiles(n)
-if(i===2){inside.innerHTML='<p>BINUS Badminton Club · Drag the keepsakes around.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+events.map((e,j)=>'<article style="touch-action:none;cursor:grab;position:relative;transform:rotate('+(j%2?3:-3)+'deg);background:'+['#ffefb7','#d6e9ff','#daeac8'][j%3]+'"><small>✦ 0'+(j+1)+'</small><h2>'+e+'</h2>'+(['','Born to be the Light','','','','Chase the Fire, Claim the Glory'][j])+'</article>').join('')+'</div>'
-inside.querySelectorAll('article').forEach(a=>a.onpointerdown=e=>{a.setPointerCapture(e.pointerId);let x=e.clientX-(parseFloat(a.style.left)||0),y=e.clientY-(parseFloat(a.style.top)||0);a.onpointermove=f=>{a.style.left=f.clientX-x+'px';a.style.top=f.clientY-y+'px'};a.onlostpointercapture=()=>a.onpointermove=null})}
+if(i===2)badminton8()
 if(i===3)pond()
 if(i===4)bookshelf()
 if(i===5)inside.innerHTML=card('A few of my favourite things','Blue hydrangeas, grey cats, tuna, an iced Americano and a very long nap after badminton.')+card('On repeat','Unchained Melody, The Beatles and the Mamma Mia! soundtrack.')
@@ -561,7 +639,7 @@ function journal(n){
 function campus(n){
  const entries=[
  ['Freshmen Leader','BINUS University','I helped incoming students find their feet during orientation. My role was to help them get to know each other and feel comfortable asking questions.',0,1,'Read the diary entry'],
- ['Badminton Club','Training Division','I organise weekly practices, prepare equipment and track attendance. I also coordinate events, from Welcoming Party registration to planning BINUS Badminton Cup XVII.',2,0,'Browse events'],
+ ['Badminton Club','Bendahara Umum · Treasurer · 2027/2028','I’m the club’s Treasurer for the 2027/2028 term. In the Training Division, I organise weekly practices, prepare equipment and track attendance. I also coordinate events, from Welcoming Party registration to planning BINUS Badminton Cup XVII.',2,0,'Browse events'],
  ['Education Counsellor','BINUS University','I meet prospective students and families, answer questions about applications and help lead school visits and campus tours.',12,0,'Print my CV']]
  const [role,where,body,i,j,action]=entries[n]
  inside.innerHTML=`<div class="tools">${['FL','Badminton','Counsellor'].map((t,k)=>`<button aria-pressed="${n===k}" onclick="show(13,${k})">${t}</button>`).join('')}</div><article><small>${where}</small><h2>${role}</h2><p>${body}</p><button class="paperLink" onclick="show(${i},${j})">${action} ↗</button></article>`
@@ -666,7 +744,7 @@ function teaBreak(){
 function notesList(){try{for(let s of JSON.parse(localStorage.cornerNotes||'[]')){let a=document.createElement('article');a.textContent=s;$('notes').append(a)}}catch{$('notes').textContent='Storage unavailable.'}}
 function saveNote(){let s=inside.querySelector('textarea').value.trim();if(s)try{localStorage.cornerNotes=JSON.stringify([s,...JSON.parse(localStorage.cornerNotes||'[]')]);show(7)}catch{$('notes').textContent='Could not save.'}}
 function booth(){
- inside.innerHTML=`<p id="camStatus" role="status">Your pictures stay on this device.</p><video autoplay muted playsinline hidden></video><button id="startCam">Start camera</button><button id="swapCam" hidden>Switch camera ↻</button><button id="snap" hidden>Save snapshot</button>`
+ inside.innerHTML=`<div class="studio8"><p id="camStatus" role="status">Four poses, three seconds between shots. Photos stay on your device.</p><div class="stage8"><video autoplay muted playsinline hidden></video><span id="count8"></span></div><canvas id="strip8" width="720" height="2304" hidden aria-label="Your four-photo strip"></canvas><div id="progress8" hidden><i></i><i></i><i></i><i></i></div><button id="startCam">Start camera</button><button id="swapCam" hidden>Switch camera ↻</button><button id="snap" hidden>Take 4 photos</button><a id="save8" hidden download="Michelles-Corner-strip.png">Save strip ↓</a><button id="redo8" hidden>Retake</button></div>`
  const v=inside.querySelector('video'),start=$('startCam'),swap=$('swapCam'),snap=$('snap'),status=$('camStatus'),id=session
  let face='user',device='',busy=false
  const active=()=>id===session&&box.open&&v.isConnected
@@ -711,7 +789,50 @@ function booth(){
  }
  start.onclick=()=>connect()
  swap.onclick=()=>connect(true)
- snap.onclick=()=>{if(!v.videoWidth||busy)return;let c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight+60;let g=c.getContext('2d');g.fillStyle='#fff9ed';g.fillRect(0,0,c.width,c.height);g.save();if(face==='user'){g.translate(c.width,0);g.scale(-1,1)}g.drawImage(v,0,0);g.restore();g.fillStyle='#24415c';g.font='24px Georgia';g.fillText('Michelle’s Little Corner  ✿',20,c.height-20);let a=document.createElement('a');a.href=c.toDataURL();a.download='keepsake.png';a.click()}
+ const strip=$('strip8'),g=strip.getContext('2d'),count=$('count8'),dots=$('progress8'),save=$('save8'),redo=$('redo8')
+ redo.onclick=()=>{strip.hidden=save.hidden=redo.hidden=true;save.removeAttribute('href');connect()}
+ snap.onclick=async()=>{
+  if(busy||!active()||!v.videoWidth)return
+  busy=true;swap.disabled=snap.disabled=true
+  dots.hidden=false
+  for(const dot of dots.children)dot.className=''
+  g.fillStyle='#fff8e6';g.fillRect(0,0,720,2304)
+  try{
+   for(let k=0;k<4;k++){
+    status.textContent='Pose '+(k+1)+' of 4'
+    for(let tick=3;tick;tick--){
+     count.textContent=tick
+     await new Promise(resolve=>setTimeout(resolve,1000))
+     if(!active())return
+    }
+    if(v.readyState<2||!v.videoWidth||v.paused||stream?.getVideoTracks()[0]?.readyState!=='live')throw Error()
+    const w=v.videoWidth,h=v.videoHeight,sw=Math.min(w,h*4/3),sh=sw*.75
+    g.save();g.translate(32,32+k*516)
+    if(face==='user'){g.translate(656,0);g.scale(-1,1)}
+    g.drawImage(v,(w-sw)/2,(h-sh)/2,sw,sh,0,0,656,492);g.restore()
+    dots.children[k].className='taken8'
+    if(!reduced.matches)v.animate([{opacity:.25},{opacity:1}],{duration:260})
+   }
+   g.textAlign='center';g.fillStyle='#28445b';g.font='bold 47px Georgia';g.fillText('Michelle’s Corner',360,2160)
+   g.font='28px monospace';g.fillText(new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase(),360,2225)
+   for(const x of [76,644]){
+    for(let j=0;j<6;j++){g.fillStyle='#8eabc4';g.beginPath();g.arc(x+19*Math.cos(j*Math.PI/3),2150+19*Math.sin(j*Math.PI/3),11,0,2*Math.PI);g.fill()}
+    g.fillStyle='#edb74c';g.beginPath();g.arc(x,2150,10,0,2*Math.PI);g.fill()
+   }
+   save.href=strip.toDataURL('image/png')
+   strip.hidden=save.hidden=redo.hidden=false
+   status.textContent='Your strip is ready!'
+  }catch{
+   g.setTransform(1,0,0,1,0,0)
+   status.textContent='The camera paused. Start again for a fresh strip.'
+   start.hidden=false
+  }finally{
+   if(active()){
+    stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null
+    count.textContent='';v.hidden=dots.hidden=swap.hidden=snap.hidden=true;busy=false
+   }
+  }
+ }
 }
 
 function lengthOf(route){
